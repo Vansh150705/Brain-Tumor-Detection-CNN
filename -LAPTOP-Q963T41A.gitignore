@@ -1,0 +1,9 @@
+yes/
+no/
+augmented/
+augmented2/
+logs/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+models/

@@ -1,0 +1,56 @@
+// U-Net Architecture
+digraph {
+	nodesep=0.8 rankdir=TB ranksep=0.6
+	node [fontname=Arial fontsize=12 shape=box style=filled width=1.5]
+	Input [label="Input Image" fillcolor="#E8E8E8"]
+	Enc1 [label="Encoder Block 1" fillcolor=lightblue]
+	Enc2 [label="Encoder Block 2" fillcolor=lightblue]
+	Enc3 [label="Encoder Block 3" fillcolor=lightblue]
+	Enc4 [label="Encoder Block 4" fillcolor=lightblue]
+	Bottleneck [label=Bottleneck fillcolor=orange]
+	Dec4 [label="Decoder Block 4" fillcolor=lightgreen]
+	Dec3 [label="Decoder Block 3" fillcolor=lightgreen]
+	Dec2 [label="Decoder Block 2" fillcolor=lightgreen]
+	Dec1 [label="Decoder Block 1" fillcolor=lightgreen]
+	Output [label=Output fillcolor="#FF8888"]
+	{
+		rank=same
+		Input
+		Output
+	}
+	{
+		rank=same
+		Enc1
+		Dec1
+	}
+	{
+		rank=same
+		Enc2
+		Dec2
+	}
+	{
+		rank=same
+		Enc3
+		Dec3
+	}
+	{
+		rank=same
+		Enc4
+		Dec4
+	}
+	Input -> Enc1
+	Enc1 -> Enc2
+	Enc2 -> Enc3
+	Enc3 -> Enc4
+	Enc4 -> Bottleneck
+	Bottleneck -> Dec4
+	Dec4 -> Dec3
+	Dec3 -> Dec2
+	Dec2 -> Dec1
+	Dec1 -> Output
+	Enc1 -> Dec1 [label=" Skip" color="#666666" fontcolor="#444444" fontname=Arial fontsize=10 style=dashed]
+	Enc2 -> Dec2 [label=" Skip" color="#666666" fontcolor="#444444" fontname=Arial fontsize=10 style=dashed]
+	Enc3 -> Dec3 [label=" Skip" color="#666666" fontcolor="#444444" fontname=Arial fontsize=10 style=dashed]
+	Enc4 -> Dec4 [label=" Skip" color="#666666" fontcolor="#444444" fontname=Arial fontsize=10 style=dashed]
+	Input -> Output [style=invis]
+}
