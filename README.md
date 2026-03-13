@@ -1,79 +1,168 @@
-# Brain Tumor Detection using CNN
+# 🧠 Brain Tumor Detection using CNN
 
-This project implements a Convolutional Neural Network (CNN) to detect the presence of brain tumors from MRI images. The model processes MRI scans through a preprocessing pipeline and classifies them into two categories: **tumor** and **non-tumor**.
+This project implements a **Convolutional Neural Network (CNN)** based system for detecting brain tumors from MRI images. The model learns spatial patterns from medical scans to classify them as **Tumor** or **No Tumor**.
 
-## Project Overview
+To improve transparency and interpretability, the system uses **Grad-CAM (Gradient-weighted Class Activation Mapping)** to highlight the regions of the MRI image that influence the model's prediction.
 
-Brain tumors are among the most critical neurological conditions, and early detection can significantly improve treatment outcomes. This project explores the use of deep learning techniques to automatically analyze MRI images and assist in tumor detection.
+---
 
-The system includes image preprocessing, model training, and performance evaluation using common machine learning metrics.
+## 📌 Project Overview
 
-## Image Preprocessing
+Early detection of brain tumors is critical for effective treatment planning. Manual interpretation of MRI scans can be time-consuming and requires expert radiologists.
 
-MRI images often contain background structures and noise that may affect model performance. Therefore, a preprocessing pipeline is applied before training the neural network. The preprocessing stage includes:
+This project demonstrates how **deep learning techniques** can assist in automated tumor detection and decision support in medical imaging.
 
-- Converting images to grayscale format
-- Applying Gaussian blur to reduce noise
-- Thresholding and morphological operations to isolate the brain region
-- Contour detection to locate the main brain area
-- Cropping and resizing the image
-- Normalizing pixel values before feeding them into the neural network
+The workflow of the system includes:
 
-These steps help the model focus on relevant brain features.
+1. MRI image preprocessing  
+2. CNN-based feature extraction  
+3. Tumor / No Tumor classification  
+4. Visualization of decision regions using Grad-CAM  
 
-## CNN Model
+---
 
-The classification model is implemented using **TensorFlow/Keras** and follows a convolutional neural network architecture. The network contains convolution layers for feature extraction, pooling layers for dimensionality reduction, and fully connected layers for classification.
+## ⚙️ Model Pipeline
 
-The final output layer uses a **sigmoid activation function** to determine whether the MRI image contains a tumor or not.
+The overall pipeline of the proposed system is:
 
-## Model Evaluation
+```
+Input MRI Image → Preprocessing → CNN Feature Extraction → Classification → Grad-CAM Visualization
+```
 
-The performance of the model is evaluated using training metrics such as:
+The CNN automatically learns hierarchical features from MRI images, enabling the system to distinguish between healthy and tumor-affected brain scans.
 
-- Accuracy
-- Loss curves
-- Confusion matrix
+---
 
-These metrics help analyze how well the model distinguishes between tumor and non-tumor MRI images.
+## ✨ Features
 
-## Project Structure
+- CNN-based brain tumor classification  
+- MRI image preprocessing and resizing  
+- Grad-CAM visualization for model interpretability  
+- Training performance visualization (accuracy & loss)  
+- Evaluation using confusion matrix  
+- ROC curve and Precision-Recall analysis  
+
+---
+
+## 📁 Project Structure
 
 ```
 Brain-Tumor-Detection-CNN
 │
-├── cnn_brain_tumor_classifier.py
-├── predict_tumor.py
-├── evaluate_best_model.py
-├── unet_model.py
-├── generate_unet_diagram.py
+├── cnn_brain_tumor_classifier.py      # CNN model training script
+├── predict_tumor.py                   # Predict tumor from MRI image
+├── gradcam_visualization.py           # Grad-CAM visualization
+├── evaluate_best_model.py             # Model evaluation
+├── evaluation_metrics.py              # Precision, Recall, F1-score
+├── roc_curve_plot.py                  # ROC curve generation
+├── precision_recall_curve.py          # Precision-Recall curve
 │
-├── models_new/
-├── plots/
-├── results/
+├── plots/                             # Training graphs
+├── results/                           # Output results and visualizations
 │
-├── Brain Tumor Detection.ipynb
-├── Data Augmentation.ipynb
+├── Brain Tumor Detection.ipynb        # Model training notebook
+├── Data Augmentation.ipynb            # Data preprocessing
 │
-├── requirements.txt
-├── README.md
-└── LICENSE
+├── requirements.txt                   # Python dependencies
+└── README.md
 ```
 
-## How to Run
+---
 
-Install the required dependencies:
+## 📊 Dataset
 
+The dataset consists of **MRI brain scans divided into two classes:**
 
+- Tumor  
+- No Tumor  
+
+Before training, images are:
+
+- Resized to **240 × 240**
+- Normalized
+- Augmented to increase training diversity
+
+---
+
+## 📈 Model Performance
+
+The trained CNN model achieved approximately:
+
+| Metric | Score |
+|------|------|
+| Accuracy | **~86%** |
+| Precision | **~85%** |
+| Recall | **~84%** |
+| F1 Score | **~85%** |
+
+Grad-CAM visualizations highlight the **tumor regions that influenced the model’s decision**, improving model interpretability.
+
+---
+
+## 🚀 Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Vansh150705/Brain-Tumor-Detection-CNN.git
+```
+
+Navigate to the project folder:
+
+```bash
+cd Brain-Tumor-Detection-CNN
+```
+
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
+```
 
+---
 
-Run the prediction script:
+## ▶️ Usage
 
+Train the model:
 
-python predict_tumor.py <path_to_image>
+```bash
+python cnn_brain_tumor_classifier.py
+```
 
+Predict tumor from an MRI image:
 
-## Future Improvements
+```bash
+python predict_tumor.py
+```
 
-Future work may include training the model on larger MRI datasets, improving the network architecture, and applying segmentation techniques to detect the exact tumor region within the brain image.
+Generate Grad-CAM visualization:
+
+```bash
+python gradcam_visualization.py
+```
+
+---
+
+## 🏥 Applications
+
+- AI-assisted medical diagnosis  
+- Radiology decision support systems  
+- Medical image analysis research  
+- Deep learning applications in healthcare  
+
+---
+
+## 🔮 Future Work
+
+Future improvements may include:
+
+- Multi-class tumor classification (Glioma, Meningioma, Pituitary)  
+- Integration of advanced segmentation models  
+- Training on larger medical datasets  
+- Deployment as a clinical decision support system  
+
+---
+
+## 📜 License
+
+This project is released under the **Apache 2.0 License**.
